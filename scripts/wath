@@ -1,0 +1,11 @@
+#!/bin/bash
+
+CONFIG="$HOME/.config/nitrogen/bg-saved.cfg"
+SCRIPT="$HOME/scripts/afterWall.sh"
+
+# Start watching for changes to the bg-saved.cfg file
+inotifywait -m -e close_write "$CONFIG" | while read -r filename event; do
+    echo "Wallpaper changed — running post-change script..."
+    bash "$SCRIPT"
+done
+
